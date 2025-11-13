@@ -1,0 +1,18 @@
+from urllib.parse import urlparse, parse_qs, unquote
+url = "https://discord.com/oauth2/authorize?client_id=318312854816161792"
+parsed_url = urlparse(url)
+print("Scheme:", parsed_url.scheme) # e.g., https
+print("Netloc:", parsed_url.netloc) # e.g., discord.com
+print("Path:", parsed_url.path) # e.g., /oauth2/authorize
+print("Query:", parsed_url.query) # e.g., client_id=318312854816161792
+query_params = parse_qs(parsed_url.query)
+print("Decoded Query Params:", query_params)
+# Output: {'client': ['318312854816161792']}
+decoded_path = unquote(parsed_url.path)
+print("Decoded Path:", decoded_path)
+Scheme: https
+Netloc: discord.com
+Path: /oauth2/authorize
+Query: client_id=318312854816161792 
+Decoded Query Params: {'client_id': ['318312854816161792']}
+Decoded Path: /oauth2/authorize
